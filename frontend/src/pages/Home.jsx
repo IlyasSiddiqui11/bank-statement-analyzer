@@ -1,5 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { siteConfig } from '../config/siteConfig';
 import Header from '../components/Header';
 import FileUpload from '../components/FileUpload';
 import ProcessingState from '../components/ProcessingState';
@@ -285,6 +286,12 @@ export default function Home() {
           <p className="text-sm font-semibold text-[#1F2937]">BankLens</p>
           <p className="text-xs text-gray-500 mt-1">Your Data, Better Organized.</p>
           <p className="text-xs text-gray-600 mt-3">₹0.25 per valid transaction row</p>
+          <p className="text-xs text-gray-600 mt-3">
+            Operated by {siteConfig.operatorName} ·{' '}
+            <a className="text-emerald-700 hover:underline" href={`mailto:${siteConfig.supportEmail}`}>
+              {siteConfig.supportEmail}
+            </a>
+          </p>
           <nav className="mt-4 flex flex-wrap justify-center gap-x-5 gap-y-2 text-xs font-semibold">
             <Link className="text-gray-600 hover:text-emerald-700" to="/about">About Us</Link>
             <Link className="text-gray-600 hover:text-emerald-700" to="/contact">Contact Us</Link>

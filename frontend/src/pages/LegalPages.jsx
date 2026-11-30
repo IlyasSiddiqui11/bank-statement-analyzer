@@ -30,6 +30,12 @@ export function AboutPage() {
         downloadable Excel workbook.
       </p>
       <p>
+        BankLens is operated by <strong>{siteConfig.operatorName}</strong>. For questions, email{' '}
+        <a className="text-emerald-700 underline" href={`mailto:${siteConfig.supportEmail}`}>
+          {siteConfig.supportEmail}
+        </a>.
+      </p>
+      <p>
         The service is intended to help users review and organize their own transaction data. It is not
         a bank, financial institution, accounting authority, or financial advisory service. Processing
         results may require user review and should not be treated as guaranteed financial reconciliation.
@@ -47,6 +53,7 @@ export function AboutPage() {
 export function ContactPage() {
   return (
     <LegalLayout title="Contact Us">
+      <p><strong>Website operator:</strong> {siteConfig.operatorName}</p>
       <p>
         {siteConfig.registeredBusinessName
           ? `Registered business / proprietor: ${siteConfig.registeredBusinessName}`
