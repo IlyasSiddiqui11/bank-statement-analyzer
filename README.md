@@ -5,6 +5,16 @@ A web-based application designed to automatically parse, classify, and organize 
 
 ---
 
+## 🌐 Live Website
+
+Visit the deployed application:
+
+**[https://banklens-ztge.onrender.com](https://banklens-ztge.onrender.com)**
+
+No local setup is required to use Bank Statement Analyzer.
+
+---
+
 ## 🌟 Overview
 
 Organizing large bank statements manually can be time-consuming and repetitive. **Bank Statement Analyzer** automates this workflow by transforming raw transaction data into a structured and easy-to-review Excel workbook.
@@ -303,26 +313,7 @@ Generates the final workbook containing the Summary sheet and individual transac
 
 The application remains login-free. Upload sessions, payments, download records and webhook events are persisted in Neon PostgreSQL or another PostgreSQL database. Generated workbook bytes are stored temporarily in the upload-session record and deleted after redemption or expiry. Original uploaded statements are not retained.
 
-Flyway migrations create the database schema. Use the `dev` profile locally and the `prod` profile on Render. Production uses Hibernate validation rather than automatic schema creation.
-
-## Run Locally
-
-Use Java 17 and Node.js. In separate terminals:
-
-```powershell
-cd bank-statement-analyzer
-.\mvnw.cmd spring-boot:run
-```
-
-```powershell
-cd frontend
-npm ci
-npm run dev
-```
-
-The Vite development server runs on `http://localhost:3000` and proxies `/api` requests to `http://localhost:8080`.
-
-Set `DATABASE_URL`, `DATABASE_USERNAME`, `DATABASE_PASSWORD`, `CASHFREE_APP_ID`, `CASHFREE_SECRET_KEY`, `CASHFREE_ENV`, `CASHFREE_API_VERSION`, `FRONTEND_URL`, `FRONTEND_ORIGIN`, and `BACKEND_URL` in the backend `.env` file. `.env` is ignored by Git. Never put the Cashfree secret in a frontend variable.
+Flyway migrations create the database schema. The application uses the `prod` profile on Render, with Hibernate validation rather than automatic schema creation.
 
 ## Render Deployment Checklist
 
@@ -379,7 +370,7 @@ The backend persists sessions and payments in PostgreSQL and uses the Cashfree p
 * [ ] Neon connection and migration verification
 * [ ] Cashfree sandbox/live order verification
 * [ ] Webhook delivery verification
-* [ ] Production deployment
+* [x] Production deployment
 * [ ] Real-world workflow validation
 
 ---
